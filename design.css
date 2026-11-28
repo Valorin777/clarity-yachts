@@ -1086,3 +1086,463 @@ h3 {
     transition-duration: .01ms !important;
   }
 }
+
+/* Public fleet specifications, package galleries and charter information. */
+.brand-lockup::before {
+  content: none;
+}
+
+.brand-lockup img {
+  width: clamp(124px, 12vw, 164px);
+  height: auto;
+}
+
+.site-header-inner .brand-lockup {
+  margin-inline-start: -9px;
+}
+
+.site-header .brand-lockup img {
+  filter: brightness(.63) contrast(1.2);
+}
+
+.is-home:not(.is-scrolled) .site-header .brand-lockup img {
+  filter: none;
+}
+
+.site-footer .brand-lockup {
+  margin: 0 0 12px -10px;
+  padding: 0;
+}
+
+.site-footer address,
+.contact address {
+  font-style: normal;
+}
+
+.site-footer address a {
+  color: #e8f3ee;
+  font-size: .95rem;
+  width: fit-content;
+  overflow-wrap: anywhere;
+}
+
+.site-footer address p {
+  margin-top: 10px;
+}
+
+.content-detail {
+  margin-block: 24px 0;
+}
+
+.content-detail > :only-child {
+  grid-column: 1 / -1;
+  max-width: 76ch;
+}
+
+.content-summary {
+  align-self: center;
+}
+
+.content-summary .intro {
+  margin-bottom: 16px;
+}
+
+.official-gallery {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.official-gallery .gallery-main .media {
+  background: #e3ebe4;
+}
+
+.official-gallery .gallery-main img {
+  object-fit: contain;
+  background: #e3ebe4;
+}
+
+.official-gallery .gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block: 6px;
+  gap: 12px;
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.gallery-controls div {
+  display: flex;
+  gap: 6px;
+}
+
+.gallery-step {
+  display: grid;
+  place-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  font-size: 1.65rem;
+  line-height: 1;
+  border-radius: 50%;
+}
+
+.gallery-step:not(:disabled):hover {
+  background: var(--mint);
+}
+
+.official-gallery .thumbs {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 4px;
+  margin: 0 -4px;
+  scrollbar-width: thin;
+}
+
+.official-gallery .thumbs .thumb {
+  flex: 0 0 84px;
+  padding: 3px;
+}
+
+.official-gallery .thumb:focus-visible {
+  outline-offset: 1px;
+}
+
+.official-gallery .thumb img {
+  width: 100%;
+  height: 54px;
+}
+
+.official-section,
+.content-reading,
+.experience-group {
+  margin-block-start: clamp(36px, 5vw, 78px);
+}
+
+.official-section > h2,
+.experience-group > h2,
+.content-reading > h2 {
+  margin-block-end: 22px;
+  font-size: clamp(2.65rem, 5vw, 4.5rem);
+}
+
+.content-reading {
+  display: grid;
+  gap: 22px 36px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.content-reading > .official-section,
+.content-reading > :not(.content-prose) {
+  grid-column: 1 / -1;
+}
+
+.content-detail .content-reading {
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+
+.content-prose {
+  border-top: 1px solid var(--line);
+  padding-block: 18px 0;
+}
+
+.content-prose h2 {
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  margin-block-end: 14px;
+}
+
+.content-prose p {
+  max-width: 69ch;
+}
+
+.content-prose ul,
+.menu-card ul,
+.feature-list {
+  padding-inline-start: 1.15rem;
+}
+
+.content-prose li + li,
+.menu-card li + li {
+  margin-top: .4rem;
+}
+
+.feature-list {
+  columns: 2 20ch;
+  gap: 4vw;
+}
+
+.feature-list li {
+  break-inside: avoid;
+  margin-bottom: .55rem;
+}
+
+.spec-groups,
+.port-groups,
+.menu-groups,
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px clamp(14px, 3vw, 44px);
+}
+
+.spec-groups section,
+.port-groups section,
+.destination-card {
+  border-top: 1px solid var(--line);
+  padding-block-start: 18px;
+}
+
+.spec-groups h3,
+.port-groups h3,
+.menu-groups h3,
+.destination-card h2,
+.contact-layout h2,
+.three > .surface h2,
+.official-faq h2 {
+  font: 400 clamp(1.95rem, 3.1vw, 2.9rem)/1 var(--display);
+  margin-bottom: 16px;
+}
+
+.spec-groups dl {
+  margin: 0;
+}
+
+.spec-groups dl > div {
+  display: flex;
+  column-gap: 12px;
+  justify-content: space-between;
+  border-bottom: 1px solid #dae4db;
+  padding-block: 8px;
+  line-height: 1.35;
+  font-size: .9rem;
+}
+
+.spec-groups dt {
+  flex: 1 1 40%;
+  color: var(--muted);
+}
+
+.spec-groups dd {
+  flex: 0 1 55%;
+  margin: 0;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.port-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 0;
+}
+
+.port-list li {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 4px 10px;
+  background: #edf3ed;
+  font-size: .87rem;
+}
+
+.port-groups h2 {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  margin-block-end: 12px;
+}
+
+.destination-card .media {
+  margin-block-end: 16px;
+}
+
+.destination-card p,
+.contact-note {
+  color: var(--muted);
+}
+
+.source-list,
+.source-rates ul {
+  list-style: none;
+  padding: 0;
+  max-width: 65ch;
+}
+
+.source-rates li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-block: 10px;
+}
+
+.source-list li {
+  margin-block: 6px;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.contact-layout .contact {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(22px, 4vw, 52px);
+}
+
+.contact-layout p.small {
+  margin-block: 10px 15px;
+}
+
+.contact-layout a {
+  overflow-wrap: anywhere;
+}
+
+.contact-layout .contact-note {
+  margin-block-start: 15px;
+  font-size: .88rem;
+}
+
+.contact-layout address {
+  line-height: 1.65;
+}
+
+#overlay .contact-layout {
+  grid-template-columns: 1fr;
+}
+
+.payment-marks {
+  margin-block-start: 16px;
+  max-height: 34px;
+  width: auto;
+}
+
+.menu-groups {
+  align-items: start;
+}
+
+.menu-card,
+.archive-pricing {
+  border-block-start: 1px solid var(--line);
+}
+
+.menu-card summary,
+.archive-pricing summary {
+  padding-block: 15px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.menu-card summary span {
+  display: inline-grid;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.menu-card small,
+.tariff-overflow td small,
+.tariff-overflow th small {
+  display: block;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: normal;
+  margin-block-start: 4px;
+}
+
+.menu-card-body {
+  padding: 0 15px 16px;
+  min-width: 0;
+}
+
+.menu-card-body .media {
+  max-width: 420px;
+}
+
+.archive-pricing summary {
+  font-size: 1.05rem;
+}
+
+.archive-pricing + .archive-pricing {
+  margin-block-start: 10px;
+}
+
+.tariff-overflow {
+  overflow: auto;
+  max-width: 100%;
+  margin-block: 12px 20px;
+}
+
+.tariff-overflow table {
+  width: 100%;
+  min-width: 575px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: .93rem;
+}
+
+.tariff-overflow :is(th, td) {
+  border-bottom: 1px solid var(--line);
+  padding: .75rem;
+}
+
+.tariff-overflow thead {
+  background: #e4ede5;
+}
+
+.official-faq {
+  width: min(100%, 890px);
+  max-width: none;
+}
+
+.official-faq section + section {
+  margin-top: 36px;
+}
+
+.official-faq details > .textlink {
+  margin-left: 0;
+}
+
+@media (max-width: 800px) {
+  .spec-groups, .port-groups, .destination-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .menu-groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 590px) {
+  .brand-lockup img {
+    width: 128px;
+  }
+
+  .hero .scene-button {
+    width: 17px;
+  }
+
+  .hero .pause {
+    width: 24px;
+  }
+
+  .contact-layout,
+  .content-reading,
+  .spec-groups,
+  .port-groups,
+  .destination-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .official-gallery .thumbs .thumb {
+    flex-basis: 66px;
+  }
+
+  .official-gallery .thumb img {
+    height: 44px;
+  }
+}

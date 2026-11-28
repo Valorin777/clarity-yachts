@@ -1,7 +1,7 @@
 (() => {
   const origin = "https://www.clarityyachts.com";
   const yacht = (id, name, vessel, guests, rate, region, img, status = "Fleet", spec = "", path = "") => ({ id, name, vessel, guests, rate, region, image: id === "koala" ? origin + "/images/yachts/sun-man-55-1-large.jpg" : origin + "/images-2/thumb-" + img + ".jpg", status, spec, source: path ? origin + "/yacht-fleet/" + path : origin + "/yacht-fleet" });
-  const fleet = [
+  const previewFleet = [
     yacht("zoe", "Azimut 42", "Zoe Due", 10, 1450, "Solent", "azimut-42", "Fleet", "13.3 m · 4.12 m beam · 2 crew · sleeps 4 · twin 390 HP diesels · cruise 25–28 knots · 1,200 L fuel. Flybridge, saloon, two staterooms, galley and air conditioning.", "azimut-42"),
     yacht("amaris", "Prestige 500", "Amaris", 10, 1950, "Solent, West Country", "prestige-500", "Fleet", "15.2 m · 4.5 m beam · 2 crew · sleeps 6 · twin 435 CV IPS · cruise 24 knots · 1,300 L fuel. Up to 12 by prior arrangement in the Solent only; flybridge BBQ, galley, three guest cabins.", "prestige-500"),
     yacht("koala", "Sunseeker Manhattan 55", "Koala", 12, 2940, "Solent", "sunseeker-man-55", "Fleet", "18 m · 4.75 m beam · 2 crew · twin Volvo D13 800 HP · cruise 22–25 knots · 2,500 L fuel. 12 guests with lunch ashore, 10 buffet on board, 6 seated. Teak decks, three guest cabins, air conditioning, zoned audio.", "sunseeker-manhattan-55"),
@@ -18,34 +18,16 @@
     yacht("hooligan", "Sunseeker Predator 82", "Hooligan", 12, 5952, "Europe", "sunseeker-predator-82", "Unavailable"),
     yacht("energy", "Sunseeker Yacht 88", "High Energy", 12, 6780, "Europe", "sunseeker-yacht-88", "Unavailable")
   ];
-  const photos = { sea: origin + "/images/yachts/sun-man-55-1-large.jpg", sunset: "https://images.squarespace-cdn.com/content/v1/5b7aab511137a69307a15d1d/1610383360273-9EQBDT3Y8RU2YWT1DC78/ke17ZwdGBToddI8pDm48kD_oGUSWuRp2jXjuKEQV3nl7gQa3H78H3Y0txjaiv_0fDoOvxcdMmMKkDsyUqMSsMWxHk725yiiHCCLfrh8O1z4YTzHvnKhyp6Da-NYroOW3ZGjoBKy3azqku80C789l0hReLB75oIvKxcDxwlnLXaaGu5C6er8w8BNVEuqqdDHgJcM47wyS8Wc3GmL3INRFrw/DJI-0229.jpg", deck: "https://www.yachtscroatia.com/var/site/storage/images/_aliases/i1920/8/6/9/9/329968-1-eng-GB/fbab4375834e-_NZ60959-ivanisevicivan.com.jpg.webp", coast: origin + "/images2014/galleries/departing-brighton.jpg", hamble: origin + "/images2014/galleries/hamble-at-sunset.jpg" };
-  const experiences = [["days", "Days out", "Private", 145, "A relaxed coastal day with family or friends, or an active trip with watersports. Example rate is based on ten guests aboard a 40–45ft yacht.", "/private-charter/days-out", photos.coast], ["celebrate", "Birthdays & celebrations", "Private", 225, "Milestone birthdays, anniversaries, proposals and receptions, with tailored catering and optional celebration cake.", "/private-charter/birthdays-and-celebrations", photos.deck], ["break", "Short breaks & holidays", "Private", 350, "Explore the Solent or plan a longer escape towards Jersey and Guernsey.", "/private-charter/short-breaks", photos.sunset], ["hospitality", "Corporate hospitality", "Corporate", 225, "Client entertaining, dedicated event management and concierge arrangements; catering can be customised.", "/corporate-events/corporate-hospitality", origin + "/images2014/rotator/im4.jpg"], ["team", "Team building", "Corporate", 150, "Marine experiences for colleagues, with activities tailored to the group.", "/corporate-events/team-building", photos.sea], ["spectator", "Spectator events", "Corporate", 245, "Watch iconic events such as Cowes Week and the Round the Island Race from the water.", "/corporate-events/spectator-events", photos.hamble]];
+  const fleet = window.ClarityOfficialFleet;
+  const charters = window.ClarityOfficialCharters;
+  const guides = window.ClarityOfficialGuides;
+  const { experiences, faq } = charters;
   const included = ["Commercially qualified captain & crew", "40 nautical miles of fuel", "Marina fees & harbour dues", "Soft drinks, tea and coffee", "Applicable VAT"];
-  const catering = ["Champagne welcome", "Complimentary bar", "Breakfast and afternoon tea", "Lunch on board or ashore", "Snacks on request"];
-  const faq = [["What is included?", "Crewed yacht hire, fuel and VAT, with soft drinks and marina fees. Catered packages vary; additional requirements are confirmed in the quotation."], ["Can I charter without crew?", "No. Clarity requires a commercially qualified captain for its motor yachts."], ["How many guests can come?", "Most core motor yachts accommodate 10–12; agency vessels may carry larger groups. All children count towards capacity."], ["Can I bring children or pets?", "Children are welcome. The operator asks for life-jacket sizing information at least seven days before departure. Pets are not accepted."], ["What happens in bad weather?", "Clarity consults marine forecasts and discusses changes to the date or itinerary if conditions are unsuitable."], ["Can I change dates?", "The published FAQ describes free changes up to ten days before charter, within the same season, subject to availability. Later changes may incur committed costs; agency terms differ."], ["What if I cancel?", "Refund terms depend on when you cancel and whether the vessel is rebooked. Consult the original conditions before reserving."], ["Is a security deposit required?", "Normally not for crewed day charter; overnight or large static events may require £500–£2,000. Confirm with your consultant."], ["Are towels and linen provided?", "Yes. You can also bring your own food and drinks, subject to yacht facilities."], ["Can I select my boat or crew?", "The original site says the booked yacht is the one supplied; exact crew selection is not normally possible."], ["Is privacy protected?", "Clarity states booking information is restricted to the client and team. This concept uses only local sample data."]];
-  const campaign = { cruise: "https://image.yachtbuyer.com/w1440/h755/qh/ca/kdb480e4c/cms/photo/1814487.jpg", aerial: "https://images.squarespace-cdn.com/content/v1/5b7aab511137a69307a15d1d/1610383143558-PDEN1Y4BFX36M7DLC4RD/ke17ZwdGBToddI8pDm48kD_oGUSWuRp2jXjuKEQV3nl7gQa3H78H3Y0txjaiv_0fDoOvxcdMmMKkDsyUqMSsMWxHk725yiiHCCLfrh8O1z4YTzHvnKhyp6Da-NYroOW3ZGjoBKy3azqku80C789l0hReLB75oIvKxcDxwlnLXaaGu5C6er8w8BNVEuqqdDHgJcM47wyS8Wc3GmL3INRFrw/DJI-0217.jpg", dining: origin + "/images2014/rotator/im4.jpg" };
   const app = document.querySelector("#app"), overlay = document.querySelector("#overlay"), toastEl = document.querySelector("#toast");
-  const headerSelector = "[data-clarity-header], .pb-top, #site-header";
-  const galleryImages = {
-    zoe: ["/images/yachts/azimut-42-5.jpg", "Zoe Due’s saloon"],
-    amaris: ["/images/yachts/prestige-500-5.jpg", "Amaris’s saloon"],
-    koala: ["/images/yachts/sun-man-55-2-large.jpg", "Koala’s covered aft deck at the marina"],
-    brief: ["/images/yachts/sunseeker-manhattan-64-2.jpg", "Brief Chance’s saloon"],
-    elegance: ["/images/yachts/horizon-25m-3.jpg", "Elegance’s saloon"]
-  };
-  const imageSources = new Map([
-    ...fleet.map((y) => [y.image, "assets/" + y.id + ".webp"]),
-    [campaign.cruise, "assets/hero-cruise.webp"],
-    [campaign.aerial, "assets/hero-aerial.webp"],
-    [campaign.dining, "assets/hero-dining.webp"],
-    [photos.sunset, "assets/sunset.webp"],
-    [photos.coast, "assets/coast.webp"],
-    [photos.hamble, "assets/hamble.webp"],
-    [photos.deck, "assets/deck.webp"],
-    ...Object.entries(galleryImages).map(([id, [url]]) => [origin + url, "assets/" + id + "-detail.webp"])
-  ]);
+  const headerSelector = "[data-clarity-header]";
   const E = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const money = (x) => "£" + Number(x || 0).toLocaleString("en-GB");
+  const dailyRate = (y) => Number.isFinite(y.rate) ? money(y.rate) : "On request";
   const href = (p) => "#!" + p;
   const a = (p, t, cl = "", attrs = "") => `<a class="${cl}" href="${E(href(p))}" ${attrs}>${t}</a>`;
   const btn = (label, act, id = "", cl = "btn", attrs = "") => `<button type="button" class="${cl}" data-act="${act}" data-id="${E(id)}" ${attrs}>${label}</button>`;
@@ -59,13 +41,24 @@
   const ico = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[k] || icons.arrow}</svg>`;
   const defaults = { fleet, bookings: [], saved: [], tasks: [], tickets: [], wa: { customer: "", staff: "" }, content: { hero: "The sea.\nEntirely yours.", sub: "Private yacht charter and exceptional corporate experiences on the British coast." }, activity: [] };
   const state = structuredClone(defaults);
+  const editableYachtFields = ["name", "vessel", "rate", "guests", "region", "status", "spec"];
+  function yachtOverrides(current, baseline) {
+    return Object.fromEntries(editableYachtFields.filter((field) => Object.hasOwn(current, field) && current[field] !== baseline[field]).map((field) => [field, current[field]]));
+  }
   try {
     const stored = JSON.parse(localStorage.getItem("clarity-v1") || "{}") || {};
     for (const key of ["bookings", "saved", "tasks", "tickets", "activity"]) {
       if (Array.isArray(stored[key])) state[key] = stored[key];
     }
-    if (Array.isArray(stored.fleet)) {
-      state.fleet = fleet.map((y) => ({ ...y, ...stored.fleet.find((previous) => previous?.id === y.id), image: y.image, source: y.source }));
+    for (const yacht of state.fleet) {
+      const edited = stored.fleetOverrides?.[yacht.id];
+      if (edited && typeof edited === "object") {
+        Object.assign(yacht, yachtOverrides(edited, yacht));
+      } else if (Array.isArray(stored.fleet)) {
+        const previous = stored.fleet.find((entry) => entry?.id === yacht.id);
+        const baseline = previewFleet.find((entry) => entry.id === yacht.id);
+        if (previous && baseline) Object.assign(yacht, yachtOverrides(previous, baseline));
+      }
     }
     if (stored.content && typeof stored.content.hero === "string" && typeof stored.content.sub === "string") state.content = stored.content;
     if (stored.wa && typeof stored.wa === "object") state.wa = { ...state.wa, ...stored.wa };
@@ -75,7 +68,9 @@
   }
   function save() {
     try {
-      localStorage.setItem("clarity-v1", JSON.stringify(state));
+      const { fleet: currentFleet, ...localState } = state;
+      const fleetOverrides = Object.fromEntries(currentFleet.map((yacht, i) => [yacht.id, yachtOverrides(yacht, fleet[i])]).filter(([, edits]) => Object.keys(edits).length));
+      localStorage.setItem("clarity-v1", JSON.stringify({ ...localState, fleetOverrides }));
     } catch {
       // Keep working state in memory if this browser blocks storage.
     }
@@ -96,32 +91,43 @@
   let heroIndex = 0, paused = false;
   let searchText = "";
   let filter = { q: "", region: "", guests: "", status: "", sort: "featured" };
-  const scenePhotos = [campaign.cruise, campaign.aerial, campaign.dining];
-  const sceneLabels = ["01 / The water", "02 / The escape", "03 / Life on board"];
-  const imageAttrs = (url) => {
-    const local = imageSources.get(url);
-    return `src="${E(local || url)}"${local ? ` data-image-fallback="${E(url)}"` : ""} referrerpolicy="no-referrer"`;
-  };
+  const scenePhotos = window.ClarityHome.scenes;
+  const imageAttrs = (url) => `src="${E(url)}" referrerpolicy="no-referrer"`;
   const photo = (url, alt, cl = "", loading = "lazy") => `<div class="media ${cl}"><img ${imageAttrs(url)} alt="${E(alt)}" decoding="async" loading="${loading}"><span class="media-fail" aria-hidden="true">${ico("image")}<span>Photograph unavailable</span></span></div>`;
+  function gallery(images, label) {
+    const [first] = images || [];
+    if (!first) return "";
+    return `<div class="official-gallery" data-gallery-root>
+      <div class="gallery-main">${photo(first.src, first.alt)}</div>
+      ${images.length > 1 ? `<div class="gallery-controls">
+        <output aria-live="polite">Photograph 1 of ${images.length}</output>
+        <div>${btn("‹", "gallery-step", "-1", "gallery-step", 'aria-label="Previous photograph" disabled')}${btn("›", "gallery-step", "1", "gallery-step", 'aria-label="Next photograph"')}</div>
+      </div><div class="thumbs" role="group" aria-label="${E(label)}">${images.map(({ src, alt }, i) => btn(`<img ${imageAttrs(src)} alt="" decoding="async" loading="lazy">`, "gallery", src, `thumb${i === 0 ? " active" : ""}`, `aria-label="Show photograph ${i + 1}" aria-pressed="${i === 0}" data-gallery-alt="${E(alt)}"`)).join("")}</div>` : ""}
+    </div>`;
+  }
   function footer() {
     return window.ClarityHome.footer(homeContext());
   }
   function card(y) {
     const saved = state.saved.includes(y.id);
-    return `<article class="yacht-card">${a("/product/" + y.id, photo(y.image, y.name + " — " + y.vessel), "", `aria-label="View ${E(y.vessel)}"`)}${btn(ico("heart"), "save", y.id, "fav " + (saved ? "selected" : ""), `aria-label="Save ${E(y.vessel)}" aria-pressed="${saved}"`)}<div class="yacht-copy"><div class="eyebrow">${E(y.vessel)} · ${E(y.status)}</div><h3>${a("/product/" + y.id, E(y.name))}</h3><div class="spec-line"><span>${y.guests} guests</span><span>${E(y.region)}</span></div><div class="card-bottom"><span>${y.status === "Unavailable" ? "Historical rate" : "From"} <strong>${money(y.rate)}</strong><small> / day</small></span>${a("/product/" + y.id, ico("arrow"), "circle-link", `aria-label="View ${E(y.vessel)} details"`)}</div></div></article>`;
+    const rate = Number.isFinite(y.rate) ? `${y.status === "Unavailable" ? "Historical rate" : "From"} <strong>${dailyRate(y)}</strong><small> / day</small>` : `<strong>${y.status === "Unavailable" ? "Unavailable" : "On request"}</strong>`;
+    return `<article class="yacht-card">${a("/product/" + y.id, photo(y.image, y.gallery?.[0]?.alt || `${y.name}, ${y.vessel}`), "", `aria-label="View ${E(y.vessel)}"`)}${btn(ico("heart"), "save", y.id, "fav " + (saved ? "selected" : ""), `aria-label="Save ${E(y.vessel)}" aria-pressed="${saved}"`)}<div class="yacht-copy"><div class="eyebrow">${E(y.vessel)} · ${E(y.status)}</div><h3>${a("/product/" + y.id, E(y.name))}</h3><div class="spec-line">${Number.isFinite(y.guests) ? `<span>${y.guests} guests</span>` : ""}<span>${E(y.region)}</span></div><div class="card-bottom"><span>${rate}</span>${a("/product/" + y.id, ico("arrow"), "circle-link", `aria-label="View ${E(y.vessel)} details"`)}</div></div></article>`;
   }
   const yachtGrid = (ys) => `<div class="yacht-grid">${ys.map(card).join("")}</div>`;
   const head = (tag, title, desc = "", action = "") => `<div class="section-head"><div><div class="eyebrow">${tag}</div><h2>${title}</h2></div>${action || `<p>${desc}</p>`}</div>`;
   const crumb = (last, mid = "") => `<div class="crumb">${a("/", "Home")} <span>›</span> ${mid ? mid + " <span>›</span> " : ""}${E(last)}</div>`;
   const page = (tag, title, body) => `<main id="main" class="wrap page" tabindex="-1">${crumb(title)}<div class="eyebrow">${tag}</div><h1>${title}</h1>${body}</main>`;
+  const officialPages = window.ClarityOfficialPages({ E, a, ext, page, gallery, photo, money });
+
   function experienceCard(x) {
-    return `<a class="experience-card" href="#!/experience/${x[0]}">${photo(x[6], x[1])}<div><div class="eyebrow">${x[2]} charter</div><h3>${x[1]}</h3><span>Advertised from ${money(x[3])} </span></div></a>`;
+    const first = x.gallery?.find(({ src }) => src === x.image) || x.gallery?.[0];
+    return `<a class="experience-card" href="${href('/experience/' + x.id)}">${first ? photo(first.src, first.alt) : ""}<div><div class="eyebrow">${E(x.category)} charter</div><h3>${E(x.title)}</h3>${Number.isFinite(x.price) ? `<span>From ${money(x.price)} per person</span>` : ""}</div></a>`;
   }
   function roles() {
     return `<div class="role-grid"><article><div class="role-icon">${ico("user")}</div><h3>Your private concierge.</h3><p>Manage your charter, quotation, itinerary and requests.</p><div class="buttons">${a("/account", "Enter as client", "btn")}${btn("WhatsApp concierge", "wa", "customer", "btn outline")}</div></article><article><div class="role-icon">${ico("calendar")}</div><h3>Charter operations.</h3><p>Manage enquiries, fleet, quotations, crew tasks and your team.</p><div class="buttons">${a("/admin", "Enter as admin", "btn")}${btn("WhatsApp assistant", "wa", "staff", "btn outline")}</div></article></div>`;
   }
   function homeContext() {
-    return { state, find, yachtGrid, experiences, experienceCard, photos, campaign, included, catering, faq, a, btn, E, photo, ico, origin, heroIndex, paused, scenePhotos, sceneLabels, money, imageAttrs };
+    return { state, find, yachtGrid, experiences, faq, guides, E, origin, heroIndex, paused };
   }
   function home() {
     return window.ClarityHome.render(homeContext());
@@ -135,7 +141,7 @@
   function filtered() {
     const query = filter.q.trim().toLowerCase();
     const ys = state.fleet.filter((y) => (!query || `${y.name} ${y.vessel} ${y.region}`.toLowerCase().includes(query)) && (!filter.region || y.region.includes(filter.region)) && (!filter.guests || y.guests >= Number(filter.guests)) && (!filter.status || y.status === filter.status));
-    if (filter.sort === "price") ys.sort((a2, b) => a2.rate - b.rate);
+    if (filter.sort === "price") ys.sort((a2, b) => (a2.rate ?? Infinity) - (b.rate ?? Infinity));
     if (filter.sort === "capacity") ys.sort((a2, b) => b.guests - a2.guests);
     return ys;
   }
@@ -145,18 +151,82 @@
   }
   function product(id) {
     const y = find(id);
-    if (!y) return page("FLEET", "Yacht not found.", a("/catalog", "Return to fleet", "btn"));
-    const images = [[y.image, y.vessel + ", " + y.name]];
-    if (galleryImages[y.id]) {
-      const [path, alt] = galleryImages[y.id];
-      images.push([origin + path, alt]);
-    }
-    return `<main id="main" class="wrap page">${crumb(y.vessel, a("/catalog", "Fleet"))}<div class="detail"><div><div id="gallery-main">${photo(...images[0], "", "eager")}</div>${images.length > 1 ? `<div class="thumbs" role="group" aria-label="Yacht photographs">${images.map(([url, alt], i) => btn(`<img ${imageAttrs(url)} alt="" decoding="async">`, "gallery", url, "thumb " + (!i ? "active" : ""), `aria-label="Show photograph ${i + 1}" aria-pressed="${!i}" data-gallery-alt="${E(alt)}"`)).join("")}</div>` : ""}</div><div class="detail-text"><div class="eyebrow">M/Y ${E(y.vessel)} · ${E(y.status)}</div><h1>${E(y.name)}</h1><div class="price">${money(y.rate)} <small>/ day from</small></div><div class="detail-metrics"><span><strong>${y.guests}</strong>Guests</span><span><strong>${E(y.status)}</strong>Category</span></div><p>${E(y.region)}</p><p>${E(y.spec || "Additional vessel details and arrangements are available through the charter consultant.")}</p>${y.status === "Unavailable" ? '<p class="notice">Currently listed as unavailable. Please enquire about alternatives.</p>' : `<div class="buttons">${a("/basket?yacht=" + y.id, "Request a quotation " + ico("arrow"), "btn")}${btn(ico("heart") + (state.saved.includes(y.id) ? " Saved" : " Save"), "save", y.id, "btn outline", `aria-pressed="${state.saved.includes(y.id)}"`)}</div>`}<p class="small">Indicative fleet rate only. ${["zoe", "koala", "elegance"].includes(y.id) ? "The original homepage and fleet catalogue publish different starting rates; confirm the current rate with Clarity. " : ""}Confirm availability with Clarity. ${ext(y.source, "Original specification")}</p>${y.id === "rum" ? `<p class="small">Photograph courtesy of ${ext("https://www.rumjungle.co.uk/gallery/", "Rum Jungle")}.</p>` : ""}</div></div><section class="related">${head("More to discover", "Other yachts.")}${yachtGrid(state.fleet.filter((x) => x.id !== id && x.status === "Fleet").slice(0, 3))}</section></main>`;
+    if (!y) return page("Fleet", "Yacht not found.", a("/catalog", "Return to fleet", "btn"));
+    const images = y.gallery?.length ? y.gallery : [{ src: y.image, alt: y.vessel + ", " + y.name }];
+    const isAvailable = y.status !== "Unavailable";
+    const saved = state.saved.includes(y.id);
+    const rateLinks = (y.publishedRates || []).map(({ label, amount, source }) => `<li>${ext(source, E(label))}<strong>${money(amount)}</strong></li>`).join("");
+    const tariffRows = (y.tariffs || []).map(({ package: charter, season, period, duration, guests, guestNote, amount }) => `<tr><th scope="row">${E(charter)}</th><td>${E(season)}<small>${E(period)}</small></td><td>${E(duration)}</td><td>${E(guests)}${guestNote ? `<small>${E(guestNote)}</small>` : ""}</td><td>${money(amount)}</td></tr>`).join("");
+
+    return `<main id="main" class="wrap page" tabindex="-1">
+      ${crumb(y.vessel, a("/catalog", "Fleet"))}
+      <div class="detail content-detail">
+        ${gallery(images, "Yacht photographs")}
+        <div class="detail-text">
+          <p class="eyebrow">${E(y.vessel)} · ${E(y.status)}</p>
+          <h1>${E(y.name)}</h1>
+          <div class="price">${dailyRate(y)} ${Number.isFinite(y.rate) ? `<small>${isAvailable ? "from / day" : "historical / day"}</small>` : ""}</div>
+          <div class="detail-metrics">
+            ${Number.isFinite(y.guests) ? `<span><strong>${y.guests}</strong>Listed guest capacity</span>` : ""}
+            <span><strong>${E(y.region)}</strong>Charter area</span>
+          </div>
+          ${y.homeBerth ? `<p><strong>Home berth</strong> · ${E(y.homeBerth)}</p>` : ""}
+          <p>${E(y.spec || "Clarity can provide information about this vessel and its itinerary.")}</p>
+          ${y.availabilityNote ? `<p class="notice">${E(y.availabilityNote)}</p>` : !isAvailable ? '<p class="notice">Clarity lists this yacht as unavailable.</p>' : ""}
+          <div class="buttons">
+            ${isAvailable ? a("/basket?yacht=" + id, "Plan a charter", "btn") : a("/catalog", "Explore available yachts", "btn")}
+            ${btn(ico("heart") + (saved ? " Saved" : " Save"), "save", id, "btn outline", `aria-pressed="${saved}"`)}
+          </div>
+          <div class="buttons">${ext(y.source, "Original yacht listing")}${isAvailable ? ext(guides.links.quote, "Ask Clarity for a live quote") : ""}</div>
+        </div>
+      </div>
+      ${y.highlights?.length ? `<section class="official-section">
+        <h2>Life on board</h2><ul class="feature-list">${y.highlights.map((highlight) => `<li>${E(highlight)}</li>`).join("")}</ul>
+      </section>` : ""}
+      ${y.specs?.length ? `<section class="official-section">
+        <h2>Yacht specifications</h2>
+        <div class="spec-groups">${y.specs.map(({ title, items }) => `<section><h3>${E(title)}</h3><dl>${items.map(({ label, value }) => `<div><dt>${E(label)}</dt><dd>${E(value)}</dd></div>`).join("")}</dl></section>`).join("")}</div>
+      </section>` : ""}
+      ${rateLinks ? `<section class="official-section source-rates">
+        <h2>Published rates</h2><p>Clarity’s pages show different starting prices for some yachts. Confirm the amount and availability with Clarity.</p>
+        <ul>${rateLinks}</ul>
+      </section>` : ""}
+      ${tariffRows ? `<details class="archive-pricing official-section">
+        <summary>Archived 2023–24 package rates</summary>
+        <p>The published rate card lists these historical rates per person, including VAT.</p>
+        <div class="tariff-overflow" role="region" aria-label="Historical package rates" tabindex="0"><table>
+          <thead><tr><th scope="col">Package</th><th scope="col">Season</th><th scope="col">Duration</th><th scope="col">Guests</th><th scope="col">Per person</th></tr></thead>
+          <tbody>${tariffRows}</tbody>
+        </table></div>
+        ${ext(y.tariffs[0].source, "Original rate card")}
+      </details>` : ""}
+      <section class="related">${head("More to discover", "Other yachts.")}${yachtGrid(state.fleet.filter((other) => other.id !== id && other.status === "Fleet").slice(0, 3))}</section>
+    </main>`;
   }
+
   function expPage(id) {
-    let x = experiences.find((x2) => x2[0] === id);
-    if (!x) return page("EXPERIENCES", "At your leisure.", `<p class="intro">Private and corporate experiences on the water.</p><div class="experience-grid">${experiences.map(experienceCard).join("")}</div>`);
-    return page(x[2] + " charter", x[1] + ".", `<div class="detail">${photo(x[6], x[1])}<div><p class="intro">${E(x[4])}</p><div class="price">From ${money(x[3])}</div><p class="small">Advertised package rate, subject to group size and final quotation.</p><div class="buttons">${a("/basket?experience=" + x[0], "Design your charter", "btn")}${ext(origin + x[5], "Original package details")}</div><h3>Included</h3>${included.map((t) => `<p class="check">${ico("check")}${t}</p>`).join("")}</div></div>`);
+    const experience = experiences.find((entry) => entry.id === id);
+    if (!experience) return page("Experiences", "At your leisure.", `
+      <p class="intro">Private escapes and corporate events on the water.</p>
+      ${["Private", "Corporate"].map((category) => `<section class="experience-group">
+        <h2>${category === "Private" ? "Private charters" : "Corporate events"}</h2>
+        <div class="experience-grid">${experiences.filter((entry) => entry.category === category).map(experienceCard).join("")}</div>
+      </section>`).join("")}`);
+    const { title, category, price, priceNote, summary, sections, gallery: images, source } = experience;
+    return page(category + " charter", E(title), `
+      <div class="detail content-detail">
+        ${gallery(images, "Experience photographs")}
+        <div class="content-summary">
+          <p class="intro">${E(summary)}</p>
+          ${Number.isFinite(price) ? `<p class="price">From ${money(price)} <small>per person</small></p>` : ""}
+          ${priceNote ? `<p class="small">${E(priceNote)}</p>` : ""}
+          <div class="buttons">${a("/basket?experience=" + id, "Plan this charter", "btn")}${ext(source, "Original package details")}</div>
+        </div>
+      </div>
+      <div class="content-reading">
+        ${officialPages.sections(sections)}
+        <section class="content-prose"><h2>Included with your charter</h2><ul>${included.map((item) => `<li>${E(item)}</li>`).join("")}</ul><div class="buttons">${a("/food", "Explore catering", "textlink")}${ext(guides.links.quote, "Request an official quotation")}</div></section>
+      </div>`);
   }
   function todayKey() {
     const date = new Date();
@@ -164,17 +234,17 @@
   }
   function quote(params) {
     let y = find(params.get("yacht")), ex = params.get("experience") || "days";
-    return page("BESPOKE QUOTATION", "Your time on the water.", `<p class="intro">Tell us what you have in mind. Create a sample enquiry and follow it from quotation to charter.</p><div class="quote-layout"><form class="surface gridform" id="quote-form" aria-label="Charter enquiry">${field("Experience", "experience", select("experience", experiences.map((x) => [x[0], x[1]]), ex))}${field("Preferred yacht", "yacht", select("yacht", [["", "Let the concierge recommend"], ...state.fleet.filter((x) => x.status !== "Unavailable").map((x) => [x.id, x.vessel + " · " + x.name])], y?.id || ""))}${field("Charter date", "date", input("date", "", "date", `min="${todayKey()}" required`))}${field("Guests", "guests", input("guests", 2, "number", 'min="1" max="40" required'))}${field("Departure region", "region", select("region", [["Solent", "Solent"], ["West Country", "West Country"], ["Other", "Other / by arrangement"]]))}${field("Duration (days)", "days", input("days", 1, "number", 'min="1" max="14" required'))}${field("Catering", "catering", select("catering", [["To discuss", "To discuss"], ["No catering", "No catering"], ["All day", "All day"], ["Lunch", "Lunch"], ["Dinner", "Dinner"]]))}${field("Contact name (sample)", "name", input("name", "Demo Guest", "text", 'required maxlength="80"'))}<label class="field full">Requirements<textarea name="notes" rows="4" maxlength="1000" placeholder="Special occasion, itinerary, preferences…"></textarea></label><button class="btn full">Create sample enquiry ${ico("arrow")}</button></form><aside class="surface quote-summary"><div class="eyebrow">Charter estimate</div><h2 id="estimate" aria-live="polite">On request</h2><p id="estimate-note">Select a yacht to see its published base rate. No availability or price is guaranteed.</p><hr>${included.map((t) => `<p class="check">${ico("check")}${t}</p>`).join("")}<p class="small">Demo enquiry. Use sample details only.</p>${ext(origin + "/quotations", "Send a real enquiry to Clarity")}</aside></div>`);
+    return page("BESPOKE QUOTATION", "Your time on the water.", `<p class="intro">Tell us what you have in mind. Create a sample enquiry and follow it from quotation to charter.</p><div class="quote-layout"><form class="surface gridform" id="quote-form" aria-label="Charter enquiry">${field("Experience", "experience", select("experience", experiences.map((x) => [x.id, x.title]), ex))}${field("Preferred yacht", "yacht", select("yacht", [["", "Let the concierge recommend"], ...state.fleet.filter((x) => x.status !== "Unavailable").map((x) => [x.id, x.vessel + " · " + x.name])], y?.id || ""))}${field("Charter date", "date", input("date", "", "date", `min="${todayKey()}" required`))}${field("Guests", "guests", input("guests", 2, "number", 'min="1" max="40" required'))}${field("Departure region", "region", select("region", [["Solent", "Solent"], ["West Country", "West Country"], ["Dorset", "Dorset"], ["Sussex", "Sussex"], ["Other", "Other / by arrangement"]]))}${field("Preferred departure port", "port", select("port", [["", "Discuss with the crew"], ...guides.departurePorts.map(({ name }) => [name, name])]))}${field("Duration (days)", "days", input("days", 1, "number", 'min="1" max="14" required'))}${field("Catering", "catering", select("catering", [["To discuss", "To discuss"], ["No catering", "No catering"], ["All day", "All day"], ["Lunch", "Lunch"], ["Dinner", "Dinner"]]))}${field("Contact name (sample)", "name", input("name", "Demo Guest", "text", 'required maxlength="80"'))}<label class="field full">Requirements<textarea name="notes" rows="4" maxlength="1000" placeholder="Special occasion, itinerary, preferences…"></textarea></label><button class="btn full">Create sample enquiry ${ico("arrow")}</button></form><aside class="surface quote-summary"><div class="eyebrow">Charter estimate</div><h2 id="estimate" aria-live="polite">On request</h2><p id="estimate-note">Select a yacht to see its published base rate. No availability or price is guaranteed.</p><hr>${included.map((t) => `<p class="check">${ico("check")}${t}</p>`).join("")}<p class="small">Demo enquiry. Use sample details only.</p>${ext(guides.links.quote, "Send a real enquiry to Clarity")}</aside></div>`);
   }
   function bookingCards(bs) {
-    return bs.length ? bs.map((b) => `<article class="surface booking"><div><div class="eyebrow">${E(b.id)} · ${E(b.status)}</div><h3>${E(find(b.yacht)?.vessel || "Bespoke charter")}</h3><p>${E(b.date)} · ${E(b.guests)} guests · ${E(b.region)} · ${b.days} day(s)</p><p>${E(experiences.find((x) => x[0] === b.experience)?.[1] || "Charter")} · ${E(b.catering)}</p>${b.quote ? `<p class="price">${money(b.quote)} <small>quoted total</small></p>` : ""}${b.itinerary ? `<p>${E(b.itinerary)}</p>` : ""}</div><div class="buttons">${btn("Details", "booking", b.id, "btn outline")}${b.status === "Quoted" ? btn("Accept quote", "accept", b.id) : ""}${!["Completed", "Cancelled"].includes(b.status) ? btn("Request a change", "change", b.id, "btn outline") : ""}</div></article>`).join("") : '<div class="surface"><h3>No charters yet.</h3><p>Start with a sample enquiry to see the full experience.</p>' + a("/basket", "Plan a charter", "btn") + "</div>";
+    return bs.length ? bs.map((b) => `<article class="surface booking"><div><div class="eyebrow">${E(b.id)} · ${E(b.status)}</div><h3>${E(find(b.yacht)?.vessel || "Bespoke charter")}</h3><p>${E(b.date)} · ${E(b.guests)} guests · ${E(b.port || b.region)} · ${b.days} day(s)</p><p>${E(experiences.find((x) => x.id === b.experience)?.title || "Charter")} · ${E(b.catering)}</p>${b.quote ? `<p class="price">${money(b.quote)} <small>quoted total</small></p>` : ""}${b.itinerary ? `<p>${E(b.itinerary)}</p>` : ""}</div><div class="buttons">${btn("Details", "booking", b.id, "btn outline")}${b.status === "Quoted" ? btn("Accept quote", "accept", b.id) : ""}${!["Completed", "Cancelled"].includes(b.status) ? btn("Request a change", "change", b.id, "btn outline") : ""}</div></article>`).join("") : '<div class="surface"><h3>No charters yet.</h3><p>Start with a sample enquiry to see the full experience.</p>' + a("/basket", "Plan a charter", "btn") + "</div>";
   }
   function account(params) {
     let tab = params.get("tab") || "Bookings";
     const tabs = ["Bookings", "Saved", "Preferences", "Support"];
     if (!tabs.includes(tab)) tab = "Bookings";
     const active = state.bookings.filter((b) => !["Cancelled", "Completed"].includes(b.status)), quoted = active.filter((b) => b.status === "Quoted"), next = active.filter((b) => b.status === "Confirmed").sort((a2, b) => a2.date.localeCompare(b.date))[0];
-    let body = tab === "Bookings" ? `<div class="client-overview"><div class="surface"><span>Active enquiries</span><strong>${active.length}</strong></div><div class="surface"><span>Awaiting your decision</span><strong>${quoted.length}</strong></div><div class="surface"><span>Next confirmed charter</span><strong class="date-value">${E(next?.date || "Not arranged")}</strong></div></div><div class="workspace-heading"><h2>Your charters</h2>${a("/basket", "New enquiry", "btn")}</div>${bookingCards(state.bookings)}` : tab === "Saved" ? state.saved.length ? yachtGrid(state.fleet.filter((y) => state.saved.includes(y.id))) : `<div class="surface"><h3>Your shortlist is empty.</h3>${a("/catalog", "Browse yachts", "btn")}</div>` : tab === "Preferences" ? `<form id="preferences" class="surface gridform">${field("Preferred region", "region", select("region", [["Solent", "Solent"], ["West Country", "West Country"], ["Other", "Other"]], state.prefs?.region))}${field("Contact preference", "contact", select("contact", [["Email", "Email"], ["WhatsApp", "WhatsApp"], ["Telephone", "Telephone"]], state.prefs?.contact))}${field("Preferred occasion", "occasion", select("occasion", [["", "No preference"], ...experiences.map((x) => [x[0], x[1]])], state.prefs?.occasion))}${field("Typical group size", "party", input("party", state.prefs?.party || 2, "number", 'min="1" max="40"'))}<label class="field full">Service preferences (sample only)<textarea name="notes" rows="4" maxlength="500">${E(state.prefs?.notes || "")}</textarea></label><button class="btn">Save preferences</button></form>` : `<div class="surface"><div class="workspace-heading"><h3>Concierge desk</h3>${btn("Open private concierge", "chat", "customer")}</div><form id="support-new" class="gridform"><label class="field full">New request (sample)<textarea name="text" required maxlength="500" rows="3"></textarea></label><button class="btn">Send request</button></form></div>${state.tickets.map((t) => `<article class="surface"><div class="eyebrow">${E(t.id)} · ${E(t.status)}</div><p>${E(t.text)}</p>${t.reply ? `<div class="reply"><strong>Concierge response</strong><p>${E(t.reply)}</p></div>` : ""}</article>`).join("")}`;
+    let body = tab === "Bookings" ? `<div class="client-overview"><div class="surface"><span>Active enquiries</span><strong>${active.length}</strong></div><div class="surface"><span>Awaiting your decision</span><strong>${quoted.length}</strong></div><div class="surface"><span>Next confirmed charter</span><strong class="date-value">${E(next?.date || "Not arranged")}</strong></div></div><div class="workspace-heading"><h2>Your charters</h2>${a("/basket", "New enquiry", "btn")}</div>${bookingCards(state.bookings)}` : tab === "Saved" ? state.saved.length ? yachtGrid(state.fleet.filter((y) => state.saved.includes(y.id))) : `<div class="surface"><h3>Your shortlist is empty.</h3>${a("/catalog", "Browse yachts", "btn")}</div>` : tab === "Preferences" ? `<form id="preferences" class="surface gridform">${field("Preferred region", "region", select("region", [["Solent", "Solent"], ["West Country", "West Country"], ["Other", "Other"]], state.prefs?.region))}${field("Contact preference", "contact", select("contact", [["Email", "Email"], ["WhatsApp", "WhatsApp"], ["Telephone", "Telephone"]], state.prefs?.contact))}${field("Preferred occasion", "occasion", select("occasion", [["", "No preference"], ...experiences.map((x) => [x.id, x.title])], state.prefs?.occasion))}${field("Typical group size", "party", input("party", state.prefs?.party || 2, "number", 'min="1" max="40"'))}<label class="field full">Service preferences (sample only)<textarea name="notes" rows="4" maxlength="500">${E(state.prefs?.notes || "")}</textarea></label><button class="btn">Save preferences</button></form>` : `<div class="surface"><div class="workspace-heading"><h3>Concierge desk</h3>${btn("Open private concierge", "chat", "customer")}</div><form id="support-new" class="gridform"><label class="field full">New request (sample)<textarea name="text" required maxlength="500" rows="3"></textarea></label><button class="btn">Send request</button></form></div>${state.tickets.map((t) => `<article class="surface"><div class="eyebrow">${E(t.id)} · ${E(t.status)}</div><p>${E(t.text)}</p>${t.reply ? `<div class="reply"><strong>Concierge response</strong><p>${E(t.reply)}</p></div>` : ""}</article>`).join("")}`;
     return `<main id="main" class="wrap page client-space"><div class="workspace-top"><div><div class="eyebrow">PRIVATE WORKSPACE</div><h1>My charter.</h1><p>Explore the workspace with sample enquiries, quotations and concierge requests.</p></div><div class="buttons">${btn("WhatsApp concierge", "wa", "customer", "btn outline")}${a("/basket", "Plan a charter", "btn")}</div></div><div class="workspace">${workspaceNav(tabs, tab, "account")}<section class="workspace-body">${body}</section></div></main>`;
   }
   function workspaceNav(tabs, tab, route) {
@@ -202,22 +272,13 @@
       body = `<form id="admin-filter" class="admin-filter">${field("Search enquiries", "q", input("q", adminQuery, "search", 'placeholder="Reference, guest or yacht"'))}${field("Status", "status", select("status", [["", "All statuses"], ...stages.map((x) => [x, x])], adminStatus))}<button class="btn">Filter</button></form><div class="buttons">${a("/basket", "Create enquiry", "btn")}${btn("Export CSV", "export", "", "btn outline")}</div>${rows.length ? rows.map((b) => `<article class="surface booking"><div><div class="eyebrow">${E(b.id)} · ${E(b.status)}</div><h3>${E(b.name)} / ${E(find(b.yacht)?.vessel || "Unassigned")}</h3><p>${E(b.date)} · ${b.guests} guests · ${E(b.region)} · ${E(b.notes)}</p></div>${btn("Manage", "edit-booking", b.id)}</article>`).join("") : '<div class="surface">No enquiries yet.</div>'}`;
     }
     if (t === "Calendar") body = calendarView(rows);
-    if (t === "Fleet") body = `<div class="surface"><h3>Fleet management</h3>${state.fleet.map((y) => `<div class="row"><span><strong>${E(y.vessel)}</strong><br>${E(y.name)} · ${E(y.status)} · ${money(y.rate)}</span>${btn("Edit", "edit-yacht", y.id, "btn outline")}</div>`).join("")}</div>`;
+    if (t === "Fleet") body = `<div class="surface"><h3>Fleet management</h3>${state.fleet.map((y) => `<div class="row"><span><strong>${E(y.vessel)}</strong><br>${E(y.name)} · ${E(y.status)} · ${dailyRate(y)}</span>${btn("Edit", "edit-yacht", y.id, "btn outline")}</div>`).join("")}</div>`;
     if (t === "Crew & tasks") body = `<form id="task-form" class="surface gridform">${field("Task", "title", input("title", "", "text", 'required maxlength="120"'))}${field("Assignee (sample)", "assignee", input("assignee", "Duty crew", "text", 'required maxlength="60"'))}${field("Due", "due", input("due", "", "date", "required"))}<button class="btn">Create task</button></form>${state.tasks.map((x) => `<div class="surface row"><span>${E(x.title)} · ${E(x.assignee)} · ${E(x.due)} · ${x.done ? "Done" : "Open"}</span>${btn(x.done ? "Reopen" : "Complete", "task", x.id, "btn outline")}</div>`).join("")}`;
     if (t === "Customers") body = `<div class="surface">${rows.map((b) => `<div class="row"><span>${E(b.name)} · ${E(b.id)} · ${E(b.status)}</span></div>`).join("") || "<p>No sample customers.</p>"}</div>`;
     if (t === "Support") body = `<div class="surface">${state.tickets.map((t2) => `<div class="row"><span>${E(t2.id)} · ${E(t2.text)} · ${E(t2.status)}</span>${btn("Reply", "reply", t2.id, "btn outline")}</div>`).join("") || "<p>No requests.</p>"}</div>`;
     if (t === "Content") body = `<form id="content" class="surface gridform"><label class="field full">Hero headline<textarea name="hero" required maxlength="100">${E(state.content.hero)}</textarea></label><label class="field full">Subtitle<textarea name="sub" required maxlength="220">${E(state.content.sub)}</textarea></label><button class="btn">Save content</button></form>`;
     if (t === "WhatsApp setup") body = `<form id="wa-config" class="surface gridform">${field("Customer number", "customer", input("customer", state.wa.customer, "tel", 'pattern="[1-9][0-9]{7,14}" placeholder="International digits"'))}${field("Staff number", "staff", input("staff", state.wa.staff, "tel", 'pattern="[1-9][0-9]{7,14}"'))}<label class="check full"><input type="checkbox" required> I am authorised to use and have verified these numbers.</label><button class="btn">Save launch links</button><p class="small full">Public launch numbers only. Meta webhook and server authentication are separate.</p></form>`;
     return `<main id="main" class="wrap page admin"><div class="eyebrow">CLARITY / OPERATIONS</div><h1>${t}.</h1><p class="intro">Operations demo. Changes and sample enquiries stay in this browser.</p><div class="buttons">${a("/", "← Storefront", "btn outline")}${btn("Staff assistant", "chat", "staff")}${btn("Open WhatsApp", "wa", "staff", "btn outline")}</div><div class="workspace">${workspaceNav(adminTabs, t, "admin")}<section class="workspace-body">${body}</section></div></main>`;
-  }
-  function info(k) {
-    if (k === "faq") return page("CHARTER INFORMATION", "Frequently asked questions.", `<div class="faq">${faq.map(([q, a2]) => `<details><summary>${q}</summary><p>${a2}</p></details>`).join("")}${ext(origin + "/faq?clientType=home", "Full official FAQ")}</div>`);
-    if (k === "food") return page("ON BOARD", "The art of dining.", `<div class="editorial inner">${photo(photos.deck, "Illustrative dining deck")}<div><h2>Made for the occasion.</h2><p>Freshly prepared menus and bespoke catering, with locally sourced ingredients where possible. Availability depends on the vessel and itinerary.</p></div></div><div class="three">${[["All day", "Standard: traditional favourites (2+); Premium: beef and homemade cakes (6+); Gourmet: lobster and canapés (10)."], ["Lunch", "Traditional English, Mediterranean seafood and antipasti, Asian fusion."], ["Dinner", "Asian fusion, tapas or gourmet lobster, scallops and beef; pre-order at least seven days before. Available on selected yachts only."]].map(([h, d]) => `<div class="surface"><h3>${h}</h3><p>${d}</p></div>`).join("")}</div><div class="surface"><h3>Drinks & provisioning</h3><p>Complimentary on-board beverages; guests may bring their own. Special provisioning at cost plus 40%, as published. Breakfast and afternoon tea options are available.</p>${ext(origin + "/food-and-drink", "All menus & details")}</div>`);
-    if (k === "visit") return page("DESTINATIONS", "The British coast.", `<p class="intro">Clarity lists seasonal UK charters from Brighton to Falmouth. Routes are tailored to each charter and depend on weather and availability.</p><div class="two"><div class="surface">${photo(photos.hamble, "River Hamble at sunset")}<h3>Solent & South Coast</h3><p>Southampton, River Hamble, Portsmouth, Lymington, Cowes, Yarmouth, Poole and Brighton.</p></div><div class="surface">${photo("assets/west-country.webp", "Dartmouth Harbour near Kingswear")}<h3>West Country & beyond</h3><p>Devon, Dartmouth, Cornwall and Falmouth. Longer trips to Jersey and Guernsey by arrangement.</p><p class="small">Photograph by ${ext("https://commons.wikimedia.org/wiki/File:Dartmouth_Harbour,_near_Kingswear.jpg", "Nilfanion")}, ${ext("https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 4.0")} (resized).</p></div></div>${ext(origin + "/travel-guides", "Official travel guides")}`);
-    return page("CONTACT", "Speak to Clarity.", contactContent());
-  }
-  function contactContent() {
-    return `<div class="surface contact"><h3>Charter consultants</h3><a href="tel:+441202232104" class="price">01202 232104</a><p>Clarity Charters Ltd<br>Lytchett House, 13 Freeland Park<br>Poole BH16 6FA</p>${ext(origin + "/contact-details", "Official contact form & email")}<div class="buttons">${ext(origin + "/quotations", "Send a real enquiry to Clarity")}${a("/basket", "Request a quotation", "btn")}${btn("WhatsApp concierge", "wa", "customer", "btn outline")}${btn("Chat on this site", "chat", "customer", "btn outline")}</div></div>`;
   }
   let chatRole = "customer", messages = { customer: [["bot", "Welcome to Clarity. How may I help you plan your charter?"]], staff: [["bot", "Good day. Ask about enquiries, confirmed bookings, crew tasks or support."]] };
   let panelType = "", panelInvoker;
@@ -250,7 +311,7 @@
     panelInvoker = null;
   }
   function showMega() {
-    open("mega", "Explore Clarity", `<div class="mega-grid"><div><h3>Private charters</h3>${experiences.filter((x) => x[2] === "Private").map((x) => a("/experience/" + x[0], x[1])).join("")}</div><div><h3>Corporate events</h3>${experiences.filter((x) => x[2] === "Corporate").map((x) => a("/experience/" + x[0], x[1])).join("")}</div><div><h3>Our fleet</h3>${state.fleet.filter((x) => x.status === "Fleet").map((y) => a("/product/" + y.id, E(y.name))).join("")}${a("/catalog", "View all yachts")}</div><div><h3>Concierge</h3>${a("/visit", "Destinations")}${a("/food", "Food & drink")}${a("/faq", "FAQ")}${a("/basket", "Plan a charter")}${a("/account?tab=Saved", "Saved yachts")}${a("/account", "Manage booking")}</div></div>`);
+    open("mega", "Explore Clarity", `<div class="mega-grid"><div><h3>Private charters</h3>${experiences.filter((x) => x.category === "Private").map((x) => a("/experience/" + x.id, E(x.title))).join("")}</div><div><h3>Corporate events</h3>${experiences.filter((x) => x.category === "Corporate").map((x) => a("/experience/" + x.id, E(x.title))).join("")}</div><div><h3>Our fleet</h3>${state.fleet.filter((x) => x.status === "Fleet").map((y) => a("/product/" + y.id, E(y.name))).join("")}${a("/catalog", "View all yachts")}</div><div><h3>Concierge</h3>${a("/visit", "Destinations")}${a("/food", "Food & drink")}${a("/faq", "FAQ")}${a("/basket", "Plan a charter")}${a("/account?tab=Saved", "Saved yachts")}${a("/reservations", "Bookings & payments")}${a("/contact", "Contact Clarity")}</div></div>`);
   }
   function showSearch() {
     open("search", "Find your yacht", `<form id="search-form"><div class="search-box">${ico("search")}<input name="q" type="search" aria-label="Search for a yacht or destination" placeholder="Yacht, destination or name" value="${E(searchText)}" autocomplete="off"><button class="btn">Search</button></div></form><div id="search-results" aria-live="polite"></div>`);
@@ -260,7 +321,7 @@
     const el = overlay.querySelector("#search-results");
     if (!el) return;
     const q = searchText.trim().toLowerCase();
-    el.innerHTML = q ? state.fleet.filter((y) => `${y.name} ${y.vessel} ${y.region}`.toLowerCase().includes(q)).slice(0, 8).map((y) => a("/product/" + y.id, `<span>${E(y.name)} · ${E(y.vessel)}</span><span>${money(y.rate)}</span>`, "row")).join("") || "<p>No yachts found.</p>" : '<p class="small">Try Sunseeker, Solent or Koala.</p>';
+    el.innerHTML = q ? state.fleet.filter((y) => `${y.name} ${y.vessel} ${y.region}`.toLowerCase().includes(q)).slice(0, 8).map((y) => a("/product/" + y.id, `<span>${E(y.name)} · ${E(y.vessel)}</span><span>${dailyRate(y)}</span>`, "row")).join("") || "<p>No yachts found.</p>" : '<p class="small">Try Sunseeker, Solent or Koala.</p>';
   }
   function showChat(role) {
     chatRole = role;
@@ -282,12 +343,12 @@
       log("Support request " + id);
       return `I have created sample request ${id}. A charter consultant can follow up in the workspace.`;
     }
-    if (/weather/.test(t)) return faq[4][1];
+    if (/weather/.test(t)) return faq.find(({ question }) => /weather/i.test(question))?.answer || "The captain confirms the itinerary based on marine conditions.";
     if (/availab|book|date/.test(t)) return "We can prepare a bespoke enquiry, but live yacht availability must be confirmed by a consultant. Open Plan your charter to select a date and party size.";
     if (/price|cost|rate/.test(t)) return "Published core fleet rates start at £1,450 per day. Your final price depends on yacht, itinerary and requirements.";
     let match = state.fleet.filter((y) => y.status !== "Unavailable" && `${y.name} ${y.vessel} ${y.region}`.toLowerCase().includes(t));
-    if (match.length) return match.slice(0, 4).map((y) => `${y.vessel} — ${y.name}, ${y.guests} guests, from ${money(y.rate)}/day.`).join("\n");
-    if (/fleet|yacht|boat/.test(t)) return state.fleet.filter((y) => y.status === "Fleet").map((y) => `${y.vessel}: ${money(y.rate)} / day, ${y.guests} guests`).join("\n");
+    if (match.length) return match.slice(0, 4).map((y) => `${y.vessel} — ${y.name}, ${y.guests} guests, from ${dailyRate(y)}/day.`).join("\n");
+    if (/fleet|yacht|boat/.test(t)) return state.fleet.filter((y) => y.status === "Fleet").map((y) => `${y.vessel}: ${dailyRate(y)} / day, ${y.guests} guests`).join("\n");
     if (/food|cater|drink/.test(t)) return "Bespoke catering is available, with breakfast, lunch, dinner and afternoon tea options. Confirm menu and dietary requirements with your consultant.";
     return "I can help with yacht selection, indicative rates, dates, catering or a consultant handoff. Which would you like?";
   }
@@ -313,7 +374,7 @@
   function editYacht(id) {
     const y = find(id);
     if (!y) return;
-    open("drawer", "Edit " + E(y.vessel), `<form id="edit-yacht" class="gridform"><input type="hidden" name="id" value="${E(id)}">${field("Model", "name", input("name", y.name, "text", "required"))}${field("Vessel", "vessel", input("vessel", y.vessel, "text", "required"))}${field("Daily rate", "rate", input("rate", y.rate, "number", 'min="0" required'))}${field("Capacity", "guests", input("guests", y.guests, "number", 'min="1" max="100" required'))}${field("Region", "region", input("region", y.region, "text", "required"))}${field("Status", "status", select("status", ["Fleet", "Agency", "Unavailable"].map((x) => [x, x]), y.status))}<label class="field full">Specification<textarea name="spec">${E(y.spec)}</textarea></label><button class="btn full">Save yacht</button></form>`);
+    open("drawer", "Edit " + E(y.vessel), `<form id="edit-yacht" class="gridform"><input type="hidden" name="id" value="${E(id)}">${field("Model", "name", input("name", y.name, "text", "required"))}${field("Vessel", "vessel", input("vessel", y.vessel, "text", "required"))}${field("Daily rate", "rate", input("rate", y.rate ?? "", "number", 'min="0"'))}${field("Capacity", "guests", input("guests", y.guests, "number", 'min="1" max="100" required'))}${field("Region", "region", input("region", y.region, "text", "required"))}${field("Status", "status", select("status", ["Fleet", "Agency", "Unavailable"].map((x) => [x, x]), y.status))}<label class="field full">Specification<textarea name="spec">${E(y.spec)}</textarea></label><button class="btn full">Save yacht</button></form>`);
   }
   function overlap(b) {
     if (!b.yacht || b.status !== "Confirmed") return false;
@@ -323,21 +384,22 @@
   function validate(b) {
     if (!Number.isInteger(Number(b.guests)) || Number(b.guests) < 1 || Number(b.guests) > 40 || !Number.isInteger(Number(b.days)) || Number(b.days) < 1 || Number(b.days) > 14 || !Number.isFinite(Date.parse(b.date))) return "Enter a valid date, guest count and duration.";
     const y = find(b.yacht);
-    if (b.yacht && (!y || y.status === "Unavailable" || b.guests > y.guests)) return "Select a vessel with sufficient guest capacity.";
+    const needsAvailableYacht = !["Completed", "Cancelled"].includes(b.status);
+    if (b.yacht && needsAvailableYacht && (!y || y.status === "Unavailable" || (Number.isFinite(y.guests) && b.guests > y.guests))) return "Select a vessel with sufficient guest capacity.";
     if (b.status === "Confirmed" && (!y || !Number.isFinite(b.quote) || b.quote <= 0)) return "Confirm a yacht and a positive quotation first.";
     if (b.status === "Quoted" && (!Number.isFinite(b.quote) || b.quote <= 0)) return "A quotation must have a positive total.";
     if (overlap(b)) return "This yacht already has a confirmed overlapping charter.";
     return "";
   }
-  const pageTitles = { catalog: "The fleet", community: "Experiences", visit: "Destinations", food: "On-board dining", faq: "FAQs", contact: "Contact", basket: "Plan a charter", checkout: "Plan a charter", wishlist: "Saved yachts", account: "My charter", admin: "Operations demo" };
+  const pageTitles = { rates: "Archived package rates", reservations: "Reservations", about: "About Clarity", catalog: "The fleet", community: "Experiences", visit: "Destinations", food: "On-board dining", faq: "FAQs", contact: "Contact", basket: "Plan a charter", checkout: "Plan a charter", wishlist: "Saved yachts", account: "My charter", admin: "Operations demo" };
   function render({ routeChange = false } = {}) {
     const raw = /^#!\//.test(location.hash) ? location.hash.slice(2) : "/";
     const [path, query = ""] = raw.split("?");
     const [, key, id] = path.split("/");
     const params = new URLSearchParams(query);
-    let body = key === "catalog" ? catalog() : key === "product" ? product(id) : key === "community" ? expPage("") : key === "experience" ? expPage(id) : key === "basket" || key === "checkout" ? quote(params) : key === "wishlist" ? page("YOUR SHORTLIST", "Saved yachts.", state.saved.length ? yachtGrid(state.fleet.filter((y) => state.saved.includes(y.id))) : a("/catalog", "Discover the fleet", "btn")) : key === "account" ? account(params) : key === "admin" ? admin(params) : ["visit", "food", "faq", "contact"].includes(key) ? info(key) : home();
+    let body = key === "catalog" ? catalog() : key === "product" ? product(id) : key === "community" ? expPage("") : key === "experience" ? expPage(id) : key === "basket" || key === "checkout" ? quote(params) : key === "wishlist" ? page("YOUR SHORTLIST", "Saved yachts.", state.saved.length ? yachtGrid(state.fleet.filter((y) => state.saved.includes(y.id))) : a("/catalog", "Discover the fleet", "btn")) : key === "account" ? account(params) : key === "admin" ? admin(params) : ["visit", "food", "faq", "contact", "reservations", "about", "rates"].includes(key) ? officialPages.render(key, id) : home();
     app.innerHTML = body + footer();
-    const pageTitle = key === "product" ? find(id)?.vessel : key === "experience" ? experiences.find((x) => x[0] === id)?.[1] : pageTitles[key];
+    const pageTitle = key === "product" ? find(id)?.vessel : key === "experience" ? experiences.find((x) => x.id === id)?.title : key === "visit" && id ? guides.destinations.find((x) => x.id === id)?.title : pageTitles[key];
     document.title = pageTitle ? pageTitle + " | Clarity Yacht Charter" : "Clarity Yachts | The sea. Entirely yours.";
     document.documentElement.classList.toggle("home", !key);
     window.dispatchEvent(new CustomEvent("mw-basket", { detail: state.bookings.filter((b) => ["Enquiry", "Quoted"].includes(b.status)).length }));
@@ -359,9 +421,9 @@
     const validDays = Number.isInteger(days) && days >= 1 && days <= 14;
     const estimate = document.querySelector("#estimate");
     const note = document.querySelector("#estimate-note");
-    if (!yacht || !validDays) {
+    if (!yacht || !validDays || !Number.isFinite(yacht.rate)) {
       estimate.textContent = "On request";
-      note.textContent = yacht ? "Enter a duration from 1 to 14 days." : "Select a yacht to see its published base rate.";
+      note.textContent = !yacht ? "Select a yacht to see its published base rate." : !validDays ? "Enter a duration from 1 to 14 days." : "Ask Clarity for a quote for this yacht.";
       return;
     }
     estimate.textContent = money(yacht.rate * days);
@@ -391,7 +453,7 @@
       n.setAttribute("aria-pressed", String(active));
     });
     let l = document.querySelector("#scene-label");
-    if (l) l.textContent = window.ClarityHome.scenes?.[heroIndex]?.title || sceneLabels[heroIndex];
+    if (l) l.textContent = scenePhotos[heroIndex].title;
   }
   window.addEventListener("mw-action", (e) => {
     let k = e.detail;
@@ -401,7 +463,7 @@
     }
     if (k === "mega") showMega();
     if (k === "search") showSearch();
-    if (k === "contact") open("drawer", "Your concierge", contactContent());
+    if (k === "contact") open("drawer", "Your concierge", officialPages.contactContent());
     if (k === "cart") go("/basket");
     if (k === "account") open("drawer", "Choose your experience", roles());
   });
@@ -463,15 +525,25 @@
       window.scrollTo({top:y, behavior:"instant"});
       toast(state.saved.includes(id) ? "Yacht saved" : "Yacht removed");
     }
-    if (k === "gallery") {
-      const main = document.querySelector("#gallery-main");
-      const alt = b.dataset.galleryAlt || "Selected yacht photograph";
-      main.innerHTML = photo(id, alt, "", "eager");
-      document.querySelectorAll(".thumb").forEach((n) => {
-        const active = n === b;
+    if (k === "gallery" || k === "gallery-step") {
+      const root = b.closest("[data-gallery-root]");
+      const list = root.querySelector(".thumbs");
+      const thumbs = [...list.querySelectorAll(".thumb")];
+      const position = k === "gallery" ? thumbs.indexOf(b) : thumbs.findIndex((thumb) => thumb.classList.contains("active")) + Number(id);
+      const selected = thumbs[position];
+      if (!selected) return;
+      root.querySelector(".gallery-main").innerHTML = photo(selected.dataset.id, selected.dataset.galleryAlt, "", "eager");
+      thumbs.forEach((n) => {
+        const active = n === selected;
         n.classList.toggle("active", active);
         n.setAttribute("aria-pressed", String(active));
       });
+      root.querySelector("output").textContent = `Photograph ${position + 1} of ${thumbs.length}`;
+      const [previous, next] = root.querySelectorAll(".gallery-step");
+      previous.disabled = position === 0;
+      next.disabled = position === thumbs.length - 1;
+      if (b.disabled) (previous.disabled ? next : previous).focus({ preventScroll: true });
+      list.scrollLeft = selected.offsetLeft - (list.clientWidth - selected.offsetWidth) / 2;
     }
     if (k === "reset-filter") {
       filter = { q: "", region: "", guests: "", status: "", sort: "featured" };
@@ -616,7 +688,7 @@
         formError(f, `Update confirmed charter ${conflict.id} before changing this yacht’s capacity or status.`);
         return;
       }
-      Object.assign(y, d, { rate: Number(d.rate), guests });
+      Object.assign(y, d, { rate: d.rate === "" ? null : Number(d.rate), guests });
       log("Fleet record updated " + y.vessel);
     }
     if (formId === "task-form") {
@@ -657,12 +729,6 @@
   });
   document.addEventListener("error", (e) => {
     if (e.target.tagName === "IMG") {
-      const fallback = e.target.dataset.imageFallback;
-      if (fallback) {
-        delete e.target.dataset.imageFallback;
-        e.target.src = fallback;
-        return;
-      }
       e.target.classList.add("failed");
       e.target.closest(".media")?.classList.add("failed-media");
       if (e.target.classList.contains("scene") && e.target.classList.contains("active")) {

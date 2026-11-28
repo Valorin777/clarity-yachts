@@ -1,19 +1,26 @@
 (() => {
-  const scenes = [
-    { file: "assets/hero-cruise.webp", title: "Under way", alt: "Motor yacht cruising on open water", className: "scene-cruise" },
-    { file: "assets/hero-aerial.webp", title: "Out on the water", alt: "Aerial view of a yacht and its wake", className: "scene-aerial" },
-    { file: "assets/hero-dining.webp", title: "Life on board", alt: "An al fresco dining table aboard a yacht", className: "scene-dining" },
-  ];
+  const sceneTitles = ["Under way", "Corporate charters", "Private charters", "Life on board", "Meet the crew"];
+  const sceneClasses = ["scene-cruise", "scene-event", "scene-event", "scene-dining", "scene-crew"];
+  const scenes = window.ClarityOfficialGuides.homeGallery.map(({ src: file, alt }, i) => ({
+    file, alt, title: sceneTitles[i], className: sceneClasses[i],
+  }));
 
-  function render({ state, find, yachtGrid, E, heroIndex, paused }) {
+  function render({ state, find, yachtGrid, experiences, faq, E, heroIndex, paused }) {
     const headline = E(state.content.hero).split("\n").map(line => `<span>${line}</span>`).join(" ");
     const collection = ["zoe", "koala", "elegance"].map(find).filter(Boolean);
+
+    const featuredExperiences = [
+      ["days", "Private charters", "A day to yourself"],
+      ["celebrate", "Celebrations", "An occasion worth taking to sea"],
+      ["hospitality", "Corporate", "Hosting with a view"],
+    ];
+    const commonQuestions = faq.filter(({ question }) => /included|weather|children/i.test(question)).slice(0, 3);
 
     return `
       <main id="main" class="home-page" tabindex="-1">
         <section class="hero" aria-labelledby="hero-heading">
           <div class="hero-photos">
-            ${scenes.map((s, i) => `<picture>${i === 0 ? '<source srcset="assets/hero-cruise-mobile.webp" media="(max-width: 590px)">' : ""}<img class="scene ${s.className}${i === heroIndex ? " active" : ""}" src="${s.file}" alt="${s.alt}" aria-hidden="${i !== heroIndex}" loading="${i === heroIndex ? "eager" : "lazy"}" fetchpriority="${i === heroIndex ? "high" : "low"}" decoding="async"></picture>`).join("")}
+            ${scenes.map((s, i) => `<img class="scene ${s.className}${i === heroIndex ? " active" : ""}" src="${s.file}" alt="${s.alt}" aria-hidden="${i !== heroIndex}" loading="${i === heroIndex ? "eager" : "lazy"}" fetchpriority="${i === heroIndex ? "high" : "low"}" decoding="async">`).join("")}
           </div>
           <div class="hero-shade"></div>
           <div class="hero-content">
@@ -67,9 +74,7 @@
               <p>A birthday with the family. A weekend away. A table for your clients with the coast drifting by.</p>
             </div>
             <div class="home-experience-grid">
-              ${experienceFeature("days", "coast", "A yacht cruising off Brighton", "Private charters", "A day to yourself")}
-              ${experienceFeature("celebrate", "deck", "The deck of a motor yacht dressed for guests", "Celebrations", "An occasion worth taking to sea")}
-              ${experienceFeature("hospitality", "hero-dining", "Lunch laid out on a yacht deck", "Corporate", "Hosting with a view")}
+              ${featuredExperiences.map(([id, label, title]) => experienceFeature(experiences.find((entry) => entry.id === id), label, title, E)).join("")}
             </div>
             <a class="btn light" href="#!/community">Explore all experiences</a>
           </div>
@@ -92,11 +97,7 @@
             <a class="textlink" href="#!/faq">All charter questions</a>
           </div>
           <div class="faq">
-            ${[
-              ["What is included?", "A qualified captain and crew, 40 nautical miles of fuel, marina fees, harbour dues, soft drinks and applicable VAT. Catering varies by package."],
-              ["How many guests can I bring?", "Most yachts in the core fleet take 10 to 12 guests. Larger groups can select an agency vessel and confirm the arrangements with a consultant."],
-              ["Can we choose our route and catering?", "Yes. Discuss your departure point, itinerary and catering with a consultant. Your captain will confirm the plan around the conditions on the day."],
-            ].map(([q, answer]) => `<details><summary>${q}</summary><p>${answer}</p></details>`).join("")}
+            ${commonQuestions.map(({ question, answer }) => `<details><summary>${E(question)}</summary><p>${E(answer)}</p></details>`).join("")}
           </div>
         </section>
 
@@ -108,40 +109,49 @@
       </main>`;
   }
 
-  function experienceFeature(id, image, alt, category, title) {
-    return `<a class="experience-feature" href="#!/experience/${id}">
-      <img src="assets/${image}.webp" alt="${alt}" loading="lazy" decoding="async">
-      <div><span>${category}</span><h3>${title}</h3></div>
+  function experienceFeature(experience, label, title, E) {
+    const image = experience.gallery?.find(({ src }) => src === experience.image) || experience.gallery?.[0];
+    return `<a class="experience-feature" href="#!/experience/${experience.id}">
+      ${image ? `<img src="${E(image.src)}" alt="${E(image.alt)}" loading="lazy" decoding="async">` : ""}
+      <div><span>${label}</span><h3>${title}</h3></div>
     </a>`;
   }
 
-  function footer({ origin }) {
+  function footer({ guides, E, origin }) {
+    const { brand, contacts, links } = guides;
     return `<footer class="site-footer">
       <div class="site-footer-main">
         <div class="footer-start">
-          <a href="#!/" class="wordmark" aria-label="Clarity Yachts home">
-            <span class="wordmark-type">Clarity<small>Yacht Charter</small></span>
+          <a href="#!/" class="wordmark brand-lockup" aria-label="Clarity Yachts home">
+            <img src="${E(brand.logo)}" width="190" height="80" alt="${E(brand.alt)}">
           </a>
-          <p>Private yacht charter on the south coast of England.</p>
+          <address>
+            <a href="${E(contacts.tel)}">${E(contacts.phone)}</a>
+            ${contacts.email ? `<a href="mailto:${E(contacts.email)}">${E(contacts.email)}</a>` : ""}
+            <p>${E(contacts.name)}<br>${contacts.address.map(E).join(", ")}</p>
+          </address>
         </div>
         <nav aria-label="Explore">
           <h3>Explore</h3>
           <a href="#!/catalog">The fleet</a><a href="#!/community">Experiences</a>
-          <a href="#!/visit">Destinations</a><a href="#!/food">Food &amp; drink</a>
+          <a href="#!/visit">Destinations</a><a href="#!/food">Food &amp; drink</a><a href="#!/about">About Clarity</a>
         </nav>
         <nav aria-label="Charter">
           <h3>Charter</h3>
-          <a href="#!/basket">Plan a charter</a><a href="#!/faq">FAQs</a>
-          <a href="#!/contact">Contact</a><a href="${origin}/" target="_blank" rel="noopener noreferrer">Original Clarity site</a>
+          <a href="#!/basket">Plan a charter</a><a href="#!/reservations">Bookings &amp; payments</a>
+          <a href="#!/faq">FAQs</a><a href="#!/contact">Contact Clarity</a>
+          <a href="${E(links.home || origin)}" target="_blank" rel="noopener noreferrer">Original Clarity site</a>
         </nav>
-        <nav aria-label="Demo workspaces">
+        <nav aria-label="Sample workspaces">
           <h3>Demo workspaces</h3>
-          <a href="#!/account">My charter</a><a href="#!/admin">Charter operations</a>
+          <a href="#!/account">My charter demo</a><a href="#!/admin">Charter operations demo</a>
+          <a href="${E(links.terms)}" target="_blank" rel="noopener noreferrer">Terms &amp; conditions</a>
+          <a href="${E(links.privacy)}" target="_blank" rel="noopener noreferrer">Privacy policy</a>
         </nav>
       </div>
       <div class="site-footer-note">
-        <p>Independent design concept by Nanshure Systems. Enquiries, accounts and operations data stay in this browser. Campaign photographs are illustrative.</p>
-        <span>South coast, England</span>
+        <p>Independent redesign concept by Nanshure Systems. The Clarity brand is owned by Clarity Charters Ltd. Demo activity stays in this browser. Bookings and payments are handled by Clarity’s official site.</p>
+        <span>Company no. ${E(contacts.companyNumber)}</span>
       </div>
     </footer>`;
   }
